@@ -1,0 +1,332 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+
+}
+
+.header {
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #ececec;
+  position: sticky;
+  top: 0;
+}
+
+/* TOP NAV */
+.navContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: auto 0
+}
+
+.navInner {
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-height: 90px;
+}
+.navInner img{
+    width: 200px;
+    
+}
+
+/* LOGO */
+.logo img {
+
+  object-fit: contain;
+  
+}
+
+/* SEARCH */
+.searchBox {
+  /* max-width: 420px; */
+  max-width: fit-content;
+  height: 52px;
+  border: 1px solid #dcdcdc;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  margin: 0 24px;
+
+}
+.hambur {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  border-radius: 2px;
+}
+
+
+.searchIcon {
+  color: gray;
+}
+
+.searchBox input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding-left: 12px;
+  font-size: 15px;
+}
+
+/* RIGHT BUTTONS */
+.rightButtons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* BUTTONS */
+.partnerBtn,
+.loginBtn {
+  height: 50px;
+  padding: 0 22px;
+  border: 1px solid #2f2fa2;
+  background: white;
+  color:rgb(27, 95, 163);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.partnerBtn:hover,
+.loginBtn:hover {
+  background: #f5f7ff;
+}
+
+.accountBtn {
+  height: 50px;
+  padding: 0 24px;
+  border: none;
+  background:rgb(27, 95, 163);
+  color: white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* DROPDOWN WRAPPER */
+.dropdownWrapper {
+  position: relative;
+
+}
+
+/* DROPDOWN FIX (NO FLICKER) */
+.dropdown {
+  position: absolute;
+  top: 62px;
+  left: 0;
+  width: 280px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 999;
+  padding: 8px 0;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.2s ease;
+  pointer-events: none;
+}
+
+.dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownItem {
+  display: block;
+  padding: 14px 20px;
+  text-decoration: none;
+  color: #0d1b4c;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.dropdownItem:hover {
+  background: #f5f7ff;
+  padding-left: 26px;
+}
+
+/* ROTATE ICON */
+.rotateIcon {
+  transform: rotate(180deg);
+  transition: 0.3s;
+}
+
+/* BOTTOM NAV */
+.bottomNavbarWrapper {
+  max-width: 100%;
+
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #f2f2f2;
+  overflow-x: auto;
+}
+
+.bottomNavbar {
+  width: 80%;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+}
+
+.navItem {
+  list-style: none;
+}
+
+.navLink {
+  text-decoration: none;
+  color: rgb(27, 95, 163);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navLink:hover {
+  color: black;
+}
+.mobile {
+  display: none;
+}
+
+.mobileAccountBtn {
+  height: 50px;
+  padding: 0 24px;
+  border: none;
+  background: rgb(27, 95, 163);
+  color: white;
+  border-radius: 14px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+}
+@media (max-width: 768px) {
+  .navInner {
+    width: 90%;
+  }
+
+  .searchBox {
+    max-width: 300px;
+  }
+
+    .dropdownWrapper, .accountBtn {
+    display: none;
+  }
+  .hambur {
+    display: flex;
+  }
+  .mobile.show {
+    display: block;
+    position: absolute;
+    top:90px;
+    margin: auto;
+    padding: 20px;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+  }
+
+  /* Ensure dropdowns and mobile account button are visible inside the mobile menu */
+  .mobile .dropdownWrapper {
+    display: block;
+  }
+
+  .mobile .mobileAccountBtn {
+    display: flex;
+  }
+
+  /* Layout inside mobile menu */
+  .mobile .mobileMenuInner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile .partnerBtn,
+  .mobile .loginBtn,
+  .mobile .accountBtn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Make dropdowns static inside mobile menu */
+  .mobile .dropdown {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .mobile .dropdown.show {
+    max-height: 500px;
+  }
+
+  .mobile .dropdownItem {
+    padding: 12px 16px;
+    background: white;
+    border-radius: 8px;
+    margin-top: 6px;
+  }
+
+}
+@media (max-width: 480px) {
+  .navInner {
+    width: 95%;
+  }
+
+  .searchBox {
+    display: none;
+    max-width: 200px;
+  }
+   .mobile.show {
+    display: block;
+    position: absolute;
+    top: 90px;
+    left: 0;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+  }
+}
